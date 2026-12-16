@@ -5,14 +5,14 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Gauge,
+  Mail,
   MessageCircle,
-  PhoneCall,
   ShieldCheck,
   Workflow,
 } from "lucide-react";
 import Container from "@/components/ui/Container";
 import PricingModalButton from "@/components/service/PricingModalButton";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { TECHNICAL_SERVICE_EMAIL, TECHNICAL_SERVICE_MAILTO } from "@/lib/contact";
 import {
   technicalServiceCommitments,
   technicalServiceCoverage,
@@ -196,13 +196,11 @@ export default function ServicioTecnicoPage() {
                 Solicitar evaluaci&oacute;n
               </Link>
               <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={TECHNICAL_SERVICE_MAILTO}
                 className="inline-flex items-center gap-2 border border-white/20 px-5 py-3 text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10"
               >
-                <PhoneCall size={16} />
-                Hablar por WhatsApp
+                <Mail size={16} />
+                Escribir por correo
               </a>
             </div>
           </div>
@@ -361,18 +359,17 @@ export default function ServicioTecnicoPage() {
                 <p className="mt-4 max-w-2xl text-[15px] leading-7 text-white/76">
                   Si ya tienes identificado el m&oacute;dulo, tablero o sistema comprometido,
                   podemos ayudarte a ordenar el caso y orientar una soluci&oacute;n confiable.
+                  El servicio t&eacute;cnico se atiende solo por correo.
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/18 px-5 py-3 text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10"
+                  href={TECHNICAL_SERVICE_MAILTO}
+                  className="inline-flex items-center gap-2 border border-white/18 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
                 >
-                  <PhoneCall size={16} />
-                  WhatsApp
+                  <Mail size={16} />
+                  {TECHNICAL_SERVICE_EMAIL}
                 </a>
                 <Link
                   href="/contacto"

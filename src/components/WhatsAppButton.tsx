@@ -1,8 +1,14 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { WHATSAPP_URL } from "@/lib/contact";
 
 export default function WhatsAppButton() {
+  const pathname = usePathname();
+
+  // Servicio técnico se atiende solo por correo.
+  if (pathname === "/servicio-tecnico") return null;
+
   return (
     <a
       href={WHATSAPP_URL}

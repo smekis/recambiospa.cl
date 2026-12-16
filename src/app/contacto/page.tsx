@@ -117,6 +117,9 @@ export default function ContactoPage() {
                   >
                     ventas@recambiospa.cl
                   </a>
+                  <p className="mt-1 text-xs text-white/50">
+                    Servicio técnico: solo por correo.
+                  </p>
                 </div>
                 <div>
                   <p className="mb-1 text-[10px] uppercase tracking-widest text-white/35">

@@ -93,13 +93,20 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await createContactMessage({
-      name,
-      email,
-      phone: phone || null,
-      message,
-      sourcePath: "/contacto",
-    });
+    // El respaldo en Supabase no debe impedir que el correo llegue a ventas.
+    let stored = false;
+    try {
+      await createContactMessage({
+        name,
+        email,
+        phone: phone || null,
+        message,
+        sourcePath: "/contacto",
+      });
+      stored = true;
+    } catch (error) {
+      console.error("[contact] Supabase error", error);
+    }
 
     const emailRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -125,6 +132,7 @@ export async function POST(request: NextRequest) {
     if (!emailRes.ok) {
       const body = await emailRes.text();
       console.error("[contact] Resend error", emailRes.status, body);
+      if (!stored) throw new Error("El mensaje no se guardó ni se envió.");
     }
 
     return NextResponse.json({
